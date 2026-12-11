@@ -35,17 +35,19 @@ def main():
     if not GATE.match(entry):
         print("error: entry fails the 1-120 single-line gate", file=sys.stderr)
         raise SystemExit(1)
-    out_path = "output/entry.txt"
-    with open(out_path, "w", encoding="utf-8", newline="") as handle:
+    # Edit pass (2026-12-11, kit check top-up): renamed out_path to
+    # target_path for clarity; entry bytes untouched, read-back below.
+    target_path = "output/entry.txt"
+    with open(target_path, "w", encoding="utf-8", newline="") as handle:
         handle.write(entry)
-    with open(out_path, "rb") as handle:
+    with open(target_path, "rb") as handle:
         written = handle.read()
     if written != entry.encode("utf-8"):
         print("error: read-back mismatch, entry not written cleanly",
               file=sys.stderr)
         raise SystemExit(1)
     print("Wrote %s (%d characters, read-back verified)"
-          % (out_path, len(entry)))
+          % (target_path, len(entry)))
 
 
 if __name__ == "__main__":
